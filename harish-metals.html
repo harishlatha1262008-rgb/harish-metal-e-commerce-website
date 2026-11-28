@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harish Metals – Kitchen Vessels Store</title>
+<style>
+:root{--bg:#fff4e0;--card:#fff;--ink:#2a1a3a;--mut:#6b5b7b;--p:#6a1b9a;--a:#ff6f00;--g:#2e9e5b;--b:#1e88e5;--r:#e53935;--line:#f0d9b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1424;--card:#2a2036;--ink:#f6eefc;--mut:#bba9cc;--line:#43355a}}
+:root[data-theme="dark"]{--bg:#1b1424;--card:#2a2036;--ink:#f6eefc;--mut:#bba9cc;--line:#43355a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(90deg,#6a1b9a,#d81b60,#ff6f00);color:#fff;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}.logo span{color:#ffe082}
+.search{flex:1;min-width:200px;display:flex}
+.search input{flex:1;padding:11px 14px;border:0;border-radius:8px 0 0 8px;font-size:15px;min-width:0}
+.search button{border:0;background:#ffc107;padding:0 18px;border-radius:0 8px 8px 0;font-size:18px;cursor:pointer}
+.hb{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+.hero{margin:14px auto;max-width:1200px;border-radius:16px;padding:28px;color:#fff;background:linear-gradient(120deg,#1e88e5,#8e24aa 55%,#ff6f00);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,4vw,36px)}.hero p{margin:0;opacity:.95}
+.hero .tag{background:#ffeb3b;color:#b71c1c;font-weight:800;padding:12px 20px;border-radius:12px;font-size:20px;transform:rotate(-3deg)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 12px 30px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
+.chip{border:0;padding:9px 16px;border-radius:20px;cursor:pointer;font-weight:700;white-space:nowrap;color:#fff;opacity:.75}
+.chip.on{opacity:1;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(106,27,154,.25)}
+.pic{height:160px;display:flex;align-items:center;justify-content:center;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}.pic svg{width:80%;height:90%}
+.off{position:absolute;top:8px;left:8px;background:var(--r);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.info{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nm{font-weight:700;font-size:15px}.cat{font-size:12px;color:var(--mut)}
+.rt{background:var(--g);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;width:fit-content}
+.pr{font-size:19px;font-weight:800}.pr s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
+.btns{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.btns button{flex:1;border:0;padding:9px 4px;border-radius:8px;font-weight:700;cursor:pointer;color:#fff;font-size:13px}
+.add{background:var(--a)}.buy{background:var(--p)}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50;align-items:center;justify-content:center;padding:14px}
+#ov.on{display:flex}
+.box{background:var(--card);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.box h2{margin:0 0 12px;color:var(--p)}
+.box input,.box select{width:100%;padding:10px;margin:5px 0 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .t{width:54px;height:54px;border-radius:8px;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center}
+.row .t img,.row .t svg{width:100%;height:100%;object-fit:cover}.row .m{flex:1;font-size:14px}
+.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--p);background:none;color:var(--p);font-weight:800;cursor:pointer}
+.full{width:100%;border:0;padding:13px;border-radius:10px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(90deg,#2e9e5b,#1e88e5);cursor:pointer;margin-top:8px}
+.x{float:right;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
+.del{background:var(--r);color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:60}
+.tl{padding:8px 12px;margin:4px 0;border-radius:8px;background:var(--bg);color:var(--mut)}.tl.on{background:#c8e6c9;color:#1b5e20;font-weight:700}
+footer{background:#2a1a3a;color:#e9d8ff;text-align:center;padding:20px;font-size:14px}
+</style></head><body>
+<header>
+<div class="logo">🏺 Harish <span>Metals</span></div>
+<div class="search"><input id="q" placeholder="Search kitchen vessels, cookers, tawa…" aria-label="Search"><button aria-label="Search">🔍</button></div>
+<button class="hb" id="ownerBtn">👤 Owner</button>
+<button class="hb" id="trackBtn">📦 Track Order</button>
+<button class="hb" id="cartBtn">🛒 Cart (<span id="cc">0</span>)</button>
+</header>
+<div class="hero"><div><h1>Festival Sale on Kitchen Vessels!</h1><p>Steel · Brass · Copper · Non-stick — trusted quality at the best prices</p></div><div class="tag">UP TO 40% OFF</div></div>
+<div class="wrap"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+<footer>© Harish Metals · Quality kitchen vessels · Free delivery on orders above ₹999</footer>
+<div id="ov"><div class="box" id="box"></div></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage full – use a smaller image')}};
+const CATS={"All":"#6a1b9a","Cookers":"#e53935","Pots & Kadai":"#ff6f00","Pans & Tawa":"#2e9e5b","Serveware":"#1e88e5","Storage":"#d81b60"};
+const DEF=[
+{id:1,n:"Pressure Cooker 5L",p:1499,c:"Cookers",t:"cooker",col:"#90a4ae"},
+{id:2,n:"Idli Cooker 4 Plate",p:1199,c:"Cookers",t:"cooker",col:"#b0bec5"},
+{id:3,n:"Biryani Pot Steel",p:1899,c:"Pots & Kadai",t:"pot",col:"#78909c"},
+{id:4,n:"Heavy Brass Kadai",p:2499,c:"Pots & Kadai",t:"pot",col:"#f9a825"},
+{id:5,n:"Copper Bottom Milk Pot",p:799,c:"Pots & Kadai",t:"pot",col:"#d84315"},
+{id:6,n:"Non-stick Dosa Tawa",p:649,c:"Pans & Tawa",t:"pan",col:"#455a64"},
+{id:7,n:"Frying Pan 24cm",p:549,c:"Pans & Tawa",t:"pan",col:"#37474f"},
+{id:8,n:"Steel Dinner Plate Set (6)",p:999,c:"Serveware",t:"plate",col:"#b0bec5"},
+{id:9,n:"Steel Tumbler Set (6)",p:449,c:"Serveware",t:"tumbler",col:"#cfd8dc"},
+{id:10,n:"Copper Water Jug 1.5L",p:1299,c:"Storage",t:"jug",col:"#bf360c"},
+{id:11,n:"Brass Pooja Plate",p:699,c:"Serveware",t:"plate",col:"#ffb300"},
+{id:12,n:"Steel Storage Container Set",p:899,c:"Storage",t:"jug",col:"#90a4ae"}];
+let P=ld('hm_p',DEF),cart=ld('hm_c',{}),cat="All",gid=0;
+function svg(t,c){const g='g'+(gid++);let b;
+const body={
+pot:`<rect x="45" y="70" width="110" height="65" rx="10" fill="url(#${g})"/><rect x="40" y="58" width="120" height="16" rx="8" fill="${c}"/><circle cx="100" cy="52" r="8" fill="#5d4037"/><rect x="22" y="88" width="24" height="10" rx="5" fill="#5d4037"/><rect x="154" y="88" width="24" height="10" rx="5" fill="#5d4037"/>`,
+cooker:`<rect x="50" y="68" width="100" height="68" rx="10" fill="url(#${g})"/><path d="M45 68a55 28 0 0 1 110 0z" fill="${c}"/><rect x="94" y="32" width="12" height="14" rx="3" fill="#212121"/><rect x="20" y="92" width="30" height="10" rx="5" fill="#212121"/><rect x="150" y="92" width="30" height="10" rx="5" fill="#212121"/>`,
+pan:`<ellipse cx="90" cy="95" rx="68" ry="28" fill="url(#${g})"/><ellipse cx="90" cy="88" rx="56" ry="20" fill="#263238"/><rect x="150" y="90" width="48" height="11" rx="5" fill="#5d4037"/>`,
+plate:`<ellipse cx="100" cy="100" rx="85" ry="34" fill="url(#${g})"/><ellipse cx="100" cy="98" rx="62" ry="22" fill="${c}" opacity=".6"/><ellipse cx="100" cy="97" rx="28" ry="9" fill="#fff" opacity=".35"/>`,
+tumbler:`<path d="M60 40h38l-5 95H65z" fill="url(#${g})"/><path d="M108 55h38l-5 80h-28z" fill="url(#${g})"/><rect x="58" y="36" width="42" height="8" rx="4" fill="${c}"/><rect x="106" y="51" width="42" height="8" rx="4" fill="${c}"/>`,
+jug:`<path d="M60 40h70l12 95H48z" fill="url(#${g})"/><rect x="56" y="30" width="78" height="14" rx="7" fill="${c}"/><path d="M142 60q34 0 28 34q-4 14-24 14" fill="none" stroke="${c}" stroke-width="9"/>`}[t]||'';
+return `<svg viewBox="0 0 200 160"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><ellipse cx="100" cy="148" rx="70" ry="7" fill="#000" opacity=".15"/>${body}</svg>`}
+const bgs=["#ffe0b2","#e1bee7","#bbdefb","#c8e6c9","#f8bbd0","#fff9c4"];
+const pic=p=>p.img?`<img src="${p.img}" alt="${p.n}">`:svg(p.t||'pot',p.col||'#90a4ae');
+const mrp=p=>Math.round(p.p*1.3/10)*10;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2000)}
+function chips(){$('#chips').innerHTML=Object.keys(CATS).map(k=>`<button class="chip ${k==cat?'on':''}" style="background:${CATS[k]}" data-c="${k}">${k}</button>`).join('')}
+function render(){const q=$('#q').value.toLowerCase().trim();
+const L=P.filter(p=>(cat=="All"||p.c==cat)&&(!q||(p.n+' '+p.c).toLowerCase().includes(q)));
+$('#grid').innerHTML=L.length?L.map(p=>`<div class="card"><div class="pic" style="background:${bgs[p.id%6]}">${pic(p)}<span class="off">${Math.round((1-p.p/mrp(p))*100)}% OFF</span></div><div class="info"><div class="nm">${p.n}</div><div class="cat">${p.c}</div><div class="rt">${(4+(p.id%10)/10).toFixed(1)} ★</div><div class="pr">₹${p.p.toLocaleString('en-IN')}<s>₹${mrp(p).toLocaleString('en-IN')}</s></div><div class="btns"><button class="add" data-a="${p.id}">Add to Cart</button><button class="buy" data-b="${p.id}">Buy Now</button></div></div></div>`).join(''):'<div class="empty">No products found 😕</div>';
+$('#cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function add(id){cart[id]=(cart[id]||0)+1;sv('hm_c',cart);render();toast('Added to cart ✔')}
+function modal(h){$('#box').innerHTML=`<button class="x" id="cl">×</button>`+h;$('#ov').classList.add('on');$('#cl').onclick=close}
+function close(){$('#ov').classList.remove('on')}
+function cartView(){const ids=Object.keys(cart).filter(i=>P.find(p=>p.id==i));
+if(!ids.length)return modal('<h2>🛒 Your Cart</h2><div class="empty">Your cart is empty</div>');
+let tot=0;const rows=ids.map(i=>{const p=P.find(x=>x.id==i),q=cart[i];tot+=p.p*q;return `<div class="row"><div class="t" style="background:${bgs[p.id%6]}">${pic(p)}</div><div class="m"><b>${p.n}</b><br>₹${p.p.toLocaleString('en-IN')}</div><div class="q"><button data-m="${i}">−</button> ${q} <button data-pl="${i}">+</button></div></div>`}).join('');
+modal(`<h2>🛒 Your Cart</h2>${rows}<h3>Total: ₹${tot.toLocaleString('en-IN')}</h3><button class="full" id="co">Proceed to Buy</button>`);
+$('#co').onclick=()=>checkout(tot)}
+function checkout(tot){modal(`<h2>🧾 Checkout</h2><input id="cn" placeholder="Full name"><input id="cp" placeholder="Phone number" inputmode="tel"><input id="ca" placeholder="Delivery address"><select id="cm"><option>UPI</option><option>Cash on Delivery</option></select><div id="upib"></div><h3>Pay: ₹${tot.toLocaleString('en-IN')}</h3><button class="full" id="po">Place Order</button>`);
+const up=()=>{const b=$('#upib');if($('#cm').value!='UPI'){b.innerHTML='';return}const u=ld('hm_upi','');if(!u){b.innerHTML='<p>UPI is not set up yet. Please choose Cash on Delivery or contact the shop.</p>';return}
+b.innerHTML=`<div style="text-align:center"><div id="qr" style="display:inline-block;background:#fff;padding:10px;border-radius:10px"></div><p>Scan &amp; pay ₹${tot.toLocaleString('en-IN')} with GPay / PhonePe / Paytm<br><b>${u.replace(/[<>&]/g,'')}</b></p></div>`;
+try{new QRCode($('#qr'),{text:`upi://pay?pa=${u}&pn=Harish%20Metals&am=${tot}&cu=INR&tn=Harish%20Metals%20Order`,width:180,height:180})}catch(e){$('#qr').textContent='QR unavailable – pay to the UPI ID below'}};
+$('#cm').onchange=up;up();
+$('#po').onclick=()=>{if(!$('#cn').value.trim()||!$('#cp').value.trim()||!$('#ca').value.trim())return toast('Please fill all details');
+const id='HM'+Date.now().toString().slice(-6);const items=Object.keys(cart).map(i=>{const p=P.find(x=>x.id==i);return p?{n:p.n,q:cart[i],p:p.p}:null}).filter(Boolean);const O=ld('hm_o',[]);O.unshift({id,name:$('#cn').value.trim(),ph:$('#cp').value.trim(),addr:$('#ca').value.trim(),pay:$('#cm').value,tot,items,st:0,t:Date.now()});sv('hm_o',O);cart={};sv('hm_c',cart);render();
+modal(`<h2>🎉 Order Placed!</h2><p>Thank you, <b>${$('#cn').value.replace(/[<>]/g,'')}</b>! Your order <b>${id}</b> is confirmed. Save this ID to track your order.</p><div id="upc"></div><button class="full" id="tk">📦 Track Order</button><button class="full" id="ok">Continue Shopping</button>`);$('#ok').onclick=close;$('#tk').onclick=()=>track(id);if(O[0].pay=='UPI')upiBox($('#upc'),tot)}}
+function owner(){modal(`<h2>🔐 Owner Login</h2><input id="pin" type="password" placeholder="Enter PIN (default 1234)"><button class="full" id="lg">Login</button>`);
+$('#lg').onclick=()=>$('#pin').value=='1234'?panel():toast('Wrong PIN')}
+function panel(){modal(`<h2>👤 Owner Panel</h2><label>Your UPI ID (used for the payment QR)</label><input id="ou" value="${ld('hm_upi','')}" placeholder="e.g. 9042034410@ybl"><button class="full" id="us">Save UPI ID</button><h3>Add Product</h3><input id="on" placeholder="Product name"><input id="op" type="number" placeholder="Price (₹)"><select id="oc">${Object.keys(CATS).slice(1).map(c=>`<option>${c}</option>`).join('')}</select><label>📷 Product picture (choose from gallery or take a photo)</label><input id="of" type="file" accept="image/*"><button class="full" id="sv">Add Product</button><h3>Orders</h3>${ld('hm_o',[]).map(o=>`<div class="row"><div class="m"><b>${o.id}</b> ${o.name.replace(/[<>&]/g,'')} · ${o.ph.replace(/[<>&]/g,'')}<br>₹${o.tot} · ${o.pay}<br>${o.addr.replace(/[<>&]/g,'')}</div><select style="width:auto" data-os="${o.id}">${ST.map((s,i)=>`<option value="${i}" ${i==o.st?'selected':''}>${s}</option>`).join('')}<option value="-1" ${o.st<0?'selected':''}>Cancelled</option></select></div>`).join('')||'<p>No orders yet.</p>'}<input type="file" id="chf" accept="image/*" hidden><h3>Manage products</h3>${P.map(p=>`<div class="row"><div class="t" style="background:${bgs[p.id%6]}">${pic(p)}</div><div class="m">${p.n}<br>₹${p.p}</div><div style="display:flex;flex-direction:column;gap:4px"><button class="del" style="background:var(--b)" data-ch="${p.id}">Change Photo</button><button class="del" data-d="${p.id}">Delete</button></div></div>`).join('')}`);
+$('#us').onclick=()=>{sv('hm_upi',$('#ou').value.trim());toast('UPI ID saved ✔')};
+$('#sv').onclick=()=>{const n=$('#on').value.trim(),pr=+$('#op').value;if(!n||!pr)return toast('Enter name and price');
+const f=$('#of').files[0],np={id:Date.now(),n,p:pr,c:$('#oc').value,t:'pot',col:'#90a4ae'};
+const fin=()=>{P.unshift(np);sv('hm_p',P);render();toast('Product added ✔');panel()};
+if(!f)return fin();const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);np.img=c.toDataURL('image/jpeg',.8);fin()};i.src=r.result};r.readAsDataURL(f)}}
+document.addEventListener('click',e=>{const d=e.target.dataset;
+if(d.c){cat=d.c;chips();render()}
+else if(d.a)add(+d.a);
+else if(d.b){cart={};cart[d.b]=1;sv('hm_c',cart);render();checkout(P.find(p=>p.id==d.b).p)}
+else if(d.m){cart[d.m]--;if(cart[d.m]<1)delete cart[d.m];sv('hm_c',cart);render();cartView()}
+else if(d.pl){cart[d.pl]++;sv('hm_c',cart);render();cartView()}
+else if(d.ch){window.chId=d.ch;$('#chf').click()}
+else if(d.d){P=P.filter(p=>p.id!=d.d);sv('hm_p',P);render();panel()}
+else if(e.target.id=='ov')close()});
+const ST=['Order Placed','Packed','Shipped','Out for Delivery','Delivered'];
+function upiBox(el,tot){const u=ld('hm_upi','');if(!u){el.innerHTML='<p>UPI is not set up yet. Please contact the shop.</p>';return}
+el.innerHTML=`<h3>Pay via UPI</h3><div style="text-align:center"><div class="qrb" style="display:inline-block;background:#fff;padding:10px;border-radius:10px"></div><p>Scan &amp; pay ₹${tot.toLocaleString('en-IN')} with GPay / PhonePe / Paytm<br><b>${u.replace(/[<>&]/g,'')}</b></p></div>`;
+try{new QRCode(el.querySelector('.qrb'),{text:`upi://pay?pa=${u}&pn=Harish%20Metals&am=${tot}&cu=INR&tn=Harish%20Metals%20Order`,width:180,height:180})}catch(e){}}
+function track(pre){modal(`<h2>📦 Track Your Order</h2><input id="ti" placeholder="Enter Order ID (e.g. HM123456)" value="${pre||''}"><button class="full" id="tg">Track</button><div id="tr"></div>`);
+const go=()=>{const O=ld('hm_o',[]),o=O.find(x=>x.id==$('#ti').value.trim().toUpperCase()),r=$('#tr');
+if(!o){r.innerHTML='<p>Order not found on this device.</p>';return}
+let h=`<p><b>${o.id}</b> · ₹${o.tot.toLocaleString('en-IN')} · ${o.pay}</p><p>${o.items.map(i=>i.n+' ×'+i.q).join(', ')}</p>`;
+if(o.st<0)h+='<div class="tl" style="background:#ffcdd2;color:#b71c1c;font-weight:700">❌ Order Cancelled</div>';
+else{h+=ST.map((s,i)=>`<div class="tl ${i<=o.st?'on':''}">${i<=o.st?'✅':'⚪'} ${s}</div>`).join('');
+if(o.st<2)h+='<button class="full" id="cx" style="background:#e53935">Cancel Order</button>';
+if(o.pay=='UPI')h+='<div id="upx"></div>'}
+r.innerHTML=h;
+if($('#upx'))upiBox($('#upx'),o.tot);
+if($('#cx'))$('#cx').onclick=function(){if(this.dataset.s!='1'){this.dataset.s='1';this.textContent='Tap again to confirm cancellation';return}o.st=-1;sv('hm_o',O);toast('Order cancelled');go()}};
+$('#tg').onclick=go;if(pre)go()}
+document.addEventListener('change',e=>{if(e.target.id=='chf'){const f=e.target.files[0],p=P.find(x=>x.id==window.chId);if(f&&p){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);p.img=c.toDataURL('image/jpeg',.8);sv('hm_p',P);render();panel();toast('Photo updated ✔')};i.src=r.result};r.readAsDataURL(f)}return}const id=e.target.dataset.os;if(id){const O=ld('hm_o',[]),o=O.find(x=>x.id==id);if(o){o.st=+e.target.value;sv('hm_o',O);toast('Status updated ✔')}}});
+$('#trackBtn').onclick=()=>track();
+$('#q').oninput=render;$('#cartBtn').onclick=cartView;$('#ownerBtn').onclick=owner;
+chips();render();
+</script></body></html>
